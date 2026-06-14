@@ -13,7 +13,7 @@ interface DraggableWindowProps {
   onMaximize: () => void;
   onFocus: () => void;
   children: React.ReactNode;
-  icon?: string;
+  icon?: React.ReactNode | string;
 }
 
 export function DraggableWindow({
