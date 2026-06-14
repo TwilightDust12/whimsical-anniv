@@ -34,37 +34,68 @@ export function DraggableWindow({
   const windowRef = useRef<HTMLDivElement>(null);
 
 
-  const handleMouseDown = (e: React.MouseEvent) => {
+  const handlePointerDown = (e: React.MouseEvent | React.TouchEvent) => {
     onFocus();
     if (isMaximized) return;
     setIsDragging(true);
+    
+    let clientX, clientY;
+    if ('touches' in e && e.touches.length > 0) {
+      clientX = (e as React.TouchEvent).touches[0]?.clientX || 0;
+      clientY = (e as React.TouchEvent).touches[0]?.clientY || 0;
+    } else {
+      clientX = (e as React.MouseEvent).clientX;
+      clientY = (e as React.MouseEvent).clientY;
+    }
+    
     dragStart.current = {
-      x: e.clientX - position.x,
-      y: e.clientY - position.y,
+      x: clientX - position.x,
+      y: clientY - position.y,
     };
   };
 
   useEffect(() => {
-    const handleMouseMove = (e: MouseEvent) => {
+    if (typeof window !== "undefined") {
+      // Center the window or keep it within bounds on smaller screens
+      const startX = Math.min(120, Math.max(16, (window.innerWidth - 550) / 2));
+      const startY = Math.min(80, Math.max(16, (window.innerHeight - 400) / 2));
+      setPosition({ x: startX, y: startY });
+    }
+  }, []);
+
+  useEffect(() => {
+    const handlePointerMove = (e: MouseEvent | TouchEvent) => {
       if (!isDragging) return;
+      let clientX, clientY;
+      if ('touches' in e && (e as TouchEvent).touches.length > 0) {
+        clientX = (e as TouchEvent).touches[0]?.clientX || 0;
+        clientY = (e as TouchEvent).touches[0]?.clientY || 0;
+      } else {
+        clientX = (e as MouseEvent).clientX;
+        clientY = (e as MouseEvent).clientY;
+      }
       setPosition({
-        x: e.clientX - dragStart.current.x,
-        y: e.clientY - dragStart.current.y,
+        x: Math.max(0, clientX - dragStart.current.x),
+        y: Math.max(0, clientY - dragStart.current.y),
       });
     };
 
-    const handleMouseUp = () => {
+    const handlePointerUp = () => {
       setIsDragging(false);
     };
 
     if (isDragging) {
-      document.addEventListener("mousemove", handleMouseMove);
-      document.addEventListener("mouseup", handleMouseUp);
+      document.addEventListener("mousemove", handlePointerMove);
+      document.addEventListener("mouseup", handlePointerUp);
+      document.addEventListener("touchmove", handlePointerMove, { passive: false });
+      document.addEventListener("touchend", handlePointerUp);
     }
 
     return () => {
-      document.removeEventListener("mousemove", handleMouseMove);
-      document.removeEventListener("mouseup", handleMouseUp);
+      document.removeEventListener("mousemove", handlePointerMove);
+      document.removeEventListener("mouseup", handlePointerUp);
+      document.removeEventListener("touchmove", handlePointerMove);
+      document.removeEventListener("touchend", handlePointerUp);
     };
   }, [isDragging]);
 
@@ -79,7 +110,7 @@ export function DraggableWindow({
         position: "absolute",
         left: isMaximized ? 0 : `${position.x}px`,
         top: isMaximized ? 0 : `${position.y}px`,
-        width: isMaximized ? "100%" : "550px",
+        width: isMaximized ? "100%" : "min(550px, calc(100vw - 32px))",
         height: isMaximized ? "calc(100vh - 48px)" : "auto",
         zIndex: zIndex,
         transition: isDragging ? "none" : "all 0.15s ease-out",
@@ -88,7 +119,8 @@ export function DraggableWindow({
     >
       {/* Titlebar */}
       <div
-        onMouseDown={handleMouseDown}
+        onMouseDown={handlePointerDown}
+        onTouchStart={handlePointerDown}
         className="aero-glass-titlebar px-4 py-2.5 flex items-center justify-between cursor-move select-none"
       >
         <div className="flex items-center gap-2 text-white text-sm font-bold aero-text-shadow">

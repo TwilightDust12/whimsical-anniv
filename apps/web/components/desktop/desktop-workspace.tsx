@@ -114,7 +114,7 @@ export function DesktopWorkspace() {
       </div>
 
       {/* Main Workspace Grid */}
-      <div className="flex-1 flex p-6 justify-between gap-6 relative z-10 items-start">
+      <div className="flex-1 flex p-4 sm:p-6 justify-between gap-4 sm:gap-6 relative z-10 items-start overflow-hidden flex-wrap">
         {/* Left Desktop Shortcuts */}
         <div className="flex flex-col gap-6">
           {windows.map(w => (
@@ -200,7 +200,7 @@ export function DesktopWorkspace() {
       </div>
 
       {/* Taskbar Shell */}
-      <div className="h-14 w-full aero-glass flex items-center justify-between px-3 select-none z-40 border-t border-white/40">
+      <div className="h-14 w-full aero-glass flex items-center justify-between px-3 select-none z-40 border-t border-white/40 overflow-x-auto gap-4">
         <div className="flex items-center gap-3">
           {/* Start Menu Container */}
           <div className="relative">
@@ -219,7 +219,7 @@ export function DesktopWorkspace() {
             {/* Start Menu Overlay */}
             {isStartMenuOpen && (
               <div 
-                className="absolute bottom-12 left-0 w-80 aero-glass border-[2px] border-white/50 rounded-2xl shadow-[0_15px_40px_rgba(0,0,0,0.6)] z-[999] flex flex-col overflow-hidden animate-in slide-in-from-bottom-5 fade-in duration-200 cursor-default"
+                className="absolute bottom-12 left-0 w-80 max-w-[calc(100vw-24px)] aero-glass border-[2px] border-white/50 rounded-2xl shadow-[0_15px_40px_rgba(0,0,0,0.6)] z-[999] flex flex-col overflow-hidden animate-in slide-in-from-bottom-5 fade-in duration-200 cursor-default"
                 onClick={(e) => e.stopPropagation()}
               >
                 {/* User Profile Header */}
