@@ -33,7 +33,6 @@ export function DraggableWindow({
   const dragStart = useRef({ x: 0, y: 0 });
   const windowRef = useRef<HTMLDivElement>(null);
 
-  if (!isOpen) return null;
 
   const handleMouseDown = (e: React.MouseEvent) => {
     onFocus();
@@ -69,6 +68,9 @@ export function DraggableWindow({
     };
   }, [isDragging]);
 
+  if (!isOpen) return null;
+
+
   return (
     <div
       ref={windowRef}
@@ -82,14 +84,14 @@ export function DraggableWindow({
         zIndex: zIndex,
         transition: isDragging ? "none" : "all 0.15s ease-out",
       }}
-      className="aero-glass flex flex-col rounded-lg select-none pointer-events-auto"
+      className="aero-glass animate-aero-pop flex flex-col rounded-xl select-none pointer-events-auto overflow-hidden shadow-2xl"
     >
       {/* Titlebar */}
       <div
         onMouseDown={handleMouseDown}
-        className="aero-glass-titlebar px-3 py-2 flex items-center justify-between rounded-t-lg cursor-move select-none"
+        className="aero-glass-titlebar px-4 py-2.5 flex items-center justify-between cursor-move select-none"
       >
-        <div className="flex items-center gap-2 text-white text-sm font-semibold aero-text-shadow">
+        <div className="flex items-center gap-2 text-white text-sm font-bold aero-text-shadow">
           <span>{icon}</span>
           <span>{title}</span>
         </div>
@@ -110,7 +112,7 @@ export function DraggableWindow({
           </button>
           <button
             onClick={(e) => { e.stopPropagation(); onClose(); }}
-            className="w-10 h-4 bg-gradient-to-b from-[#f05e5e] to-[#b81d1d] hover:brightness-125 border border-black/30 rounded text-white text-[10px] flex items-center justify-center shadow-inner font-bold cursor-pointer"
+            className="w-10 h-4 bg-gradient-to-b from-[#f05e5e] to-[#b81d1d] hover:brightness-125 border border-white/30 rounded text-white text-[10px] flex items-center justify-center shadow-inner font-bold cursor-pointer"
           >
             ✕
           </button>
@@ -118,7 +120,7 @@ export function DraggableWindow({
       </div>
 
       {/* Body Area */}
-      <div className="bg-[#fafafa] border border-black/15 m-[4px] rounded-b-md flex-1 p-4 overflow-auto min-h-[300px]">
+      <div className="bg-[#f0f8ff] border-t border-white/40 flex-1 overflow-auto min-h-[300px]">
         {children}
       </div>
     </div>

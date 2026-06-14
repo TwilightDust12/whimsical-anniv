@@ -128,51 +128,73 @@
     }
 }
 
-/* Glassmorphism Styles */
+/* Premium Frutiger Aero Glass */
 .aero-glass {
-  background: linear-gradient(180deg, rgba(215, 235, 255, 0.35) 0%, rgba(215, 235, 255, 0.2) 100%);
-  backdrop-filter: blur(20px) saturate(145%);
-  -webkit-backdrop-filter: blur(20px) saturate(145%);
-  border: 1px solid rgba(255, 255, 255, 0.55);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.45) 0%, rgba(200, 235, 255, 0.25) 100%);
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.7);
   box-shadow: 
-    0 0 0 1px rgba(0, 0, 0, 0.15),
-    0 12px 30px rgba(0, 0, 0, 0.25),
-    inset 0 1px 0 rgba(255, 255, 255, 0.5);
+    0 10px 30px rgba(0, 50, 100, 0.2),
+    inset 0 1px 2px rgba(255, 255, 255, 0.9),
+    inset 0 -1px 2px rgba(0, 0, 0, 0.05);
 }
 
 .aero-glass-titlebar {
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.3) 0%, rgba(255, 255, 255, 0.05) 50%, rgba(255, 255, 255, 0) 100%);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.6) 0%, rgba(255, 255, 255, 0.1) 100%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.5);
 }
 
-.aero-text-shadow {
-  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.4), 0 1px 1px rgba(0, 0, 0, 0.2);
+/* Big juicy hover effect */
+.aero-icon {
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.aero-icon:hover {
+  transform: translateY(-8px) scale(1.1);
+  filter: drop-shadow(0 15px 20px rgba(255, 255, 255, 0.8)) drop-shadow(0 0 15px rgba(0, 150, 255, 0.6));
 }
 
-/* Floating Bubbles Animation */
+@keyframes aeroPop {
+  0% { opacity: 0; transform: scale(0.9) translateY(30px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.animate-aero-pop {
+  animation: aeroPop 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Animated Bubbles */
 @keyframes floatUp {
-  0% {
-    transform: translateY(110vh) scale(0.5);
-    opacity: 0;
-  }
-  10% {
-    opacity: 0.65;
-  }
-  90% {
-    opacity: 0.65;
-  }
-  100% {
-    transform: translateY(-20vh) scale(1.2);
-    opacity: 0;
-  }
+  0% { transform: translateY(110vh) scale(0.5); opacity: 0; }
+  20% { opacity: 0.8; }
+  80% { opacity: 0.8; }
+  100% { transform: translateY(-20vh) scale(1.2); opacity: 0; }
 }
-
 .aero-bubble {
   position: absolute;
   bottom: -100px;
-  background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.65) 0%, rgba(255, 255, 255, 0.1) 40%, rgba(0, 212, 255, 0.2) 60%, rgba(255, 255, 255, 0) 100%);
-  border: 1px solid rgba(255, 255, 255, 0.45);
+  background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0.2) 30%, rgba(0, 200, 255, 0.3) 70%, rgba(255, 255, 255, 0) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.6);
   border-radius: 50%;
   pointer-events: none;
   animation: floatUp 15s infinite linear;
+  box-shadow: inset 0 0 15px rgba(255,255,255,0.8), 0 5px 15px rgba(0, 150, 255, 0.2);
+}
+
+.aero-text-shadow {
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6), 0 2px 8px rgba(0, 0, 0, 0.4);
+}
+
+.aero-orb {
+  background: radial-gradient(circle at 30% 30%, #a7f3d0 0%, #10b981 40%, #047857 100%);
+  box-shadow: 
+    inset 0 2px 4px rgba(255,255,255,0.8),
+    0 4px 10px rgba(0,0,0,0.3),
+    0 0 15px rgba(16, 185, 129, 0.5);
+  border: 1px solid rgba(255,255,255,0.6);
+  transition: all 0.3s ease;
+}
+.aero-orb:hover {
+  filter: brightness(1.2);
+  transform: scale(1.1);
 }
