@@ -29,7 +29,7 @@ export function ExplorerApp() {
         </div>
       </div>
       <div className="flex-1 pl-2">
-        {selected !== null ? (
+        {selected !== null && MILESTONES[selected] ? (
           <div className="flex flex-col gap-2">
             <span className="text-3xl">{MILESTONES[selected].icon}</span>
             <h3 className="font-bold text-lg text-sky-800">{MILESTONES[selected].title}</h3>
