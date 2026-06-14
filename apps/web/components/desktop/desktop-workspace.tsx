@@ -124,7 +124,7 @@ export function DesktopWorkspace() {
 
         {/* Floating Desktop Windows */}
         <div className="absolute inset-0 pointer-events-none z-20">
-          <div className="relative w-full h-full pointer-events-auto">
+          <div className="relative w-full h-full pointer-events-none">
             <DraggableWindow
               id="timeline"
               title="Our Memories"
