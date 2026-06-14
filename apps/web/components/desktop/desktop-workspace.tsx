@@ -80,7 +80,7 @@ export function DesktopWorkspace() {
   return (
     <div
       style={{
-        backgroundImage: "url('/assets/bg.png')",
+        backgroundImage: "url('/assets/asadal_stock_137.jpg')",
         backgroundSize: "cover",
         backgroundPosition: "center",
       }}
@@ -109,8 +109,7 @@ export function DesktopWorkspace() {
           {windows.map(w => (
             <button
               key={w.id}
-              onDoubleClick={() => openWindow(w.id)}
-              onTouchEnd={() => openWindow(w.id)}
+              onClick={() => openWindow(w.id)}
               className="group flex flex-col items-center gap-1.5 w-20 text-center cursor-pointer select-none"
             >
               <div className="w-12 h-12 bg-white/10 hover:bg-white/25 rounded-xl border border-white/20 group-hover:scale-105 transition flex items-center justify-center text-3xl shadow-sm backdrop-blur-[2px]">
